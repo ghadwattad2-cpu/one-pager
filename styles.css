@@ -1,0 +1,1574 @@
+/* ==========================================================
+   Neshima - one pager
+
+   1.  Variables (design tokens)
+   2.  Base
+   3.  Shared parts: container and section heading
+   4.  Header
+   5.  Hero
+   6.  About
+   7.  City 2040
+   8.  Impact
+   9.  Solutions
+   10. Contact
+   11. Footer
+   12. Hover, focus and touch states
+   13. Accessibility settings
+   14. Responsive
+   ========================================================== */
+
+
+/* ---------- 1. Variables ---------- */
+:root {
+  color-scheme: light;
+
+  /* Palette from Figma */
+  --navy: #2b2d42;
+  --cream: #f4f1de;
+  --green: #52b788;
+  --forest: #1e3f20;
+  --terracotta: #e07a5f;
+  --white: #ffffff;
+  --black: #000000;
+
+  /* Same colors when they are used as text on a dark background */
+  --green-on-dark: var(--green);
+  --terracotta-on-dark: var(--terracotta);
+
+  /* Colors that appear only in the city drawing */
+  --city-ground: #4cb888;
+  --city-window: #d9d9d9;
+  --city-light: #cca847;
+
+  /* Transparent colors, mixed from the palette */
+  --glass: color-mix(in srgb, var(--white) 10%, transparent);
+  --glass-strong: color-mix(in srgb, var(--white) 16%, transparent);
+  --glass-line: color-mix(in srgb, var(--white) 20%, transparent);
+  --field: color-mix(in srgb, var(--black) 13%, transparent);
+  --placeholder: color-mix(in srgb, var(--black) 24%, transparent);
+
+  /* Fonts from Figma. Heebo is the fallback */
+  --font-display: "Ploni ML v2 AAA", "Heebo", Arial, sans-serif;
+  --font-text: "Almoni ML v5 AAA", "Heebo", Arial, sans-serif;
+  --font-plain: "Heebo", Arial, sans-serif;
+
+  /* Font sizes. 1rem = 16px */
+  --size-label: 0.875rem;
+  --size-note: 1.5rem;
+  --size-text: 2rem;
+  --size-card: clamp(1.875rem, 2.5vw, 3rem);
+  --size-section: 4rem;
+  --size-title: clamp(3.75rem, 5vw, 6rem);
+  --size-title-big: clamp(5rem, 7.5vw, 9rem);
+  --size-hero: clamp(6.25rem, 10.42vw, 12.5rem);
+  --size-hero-text: clamp(1.5rem, 2.5vw, 3rem);
+  --size-number: clamp(6rem, 10.42vw, 12.5rem);
+
+  /* Layout */
+  --page-width: 1920px;
+  --content-width: 1728px;
+  --gutter: clamp(24px, 5vw, 96px);
+  --header-height: 73px;
+  --radius-field: 22px;
+  --radius-tag: 54px;
+  --radius-card: 71px;
+  --radius-panel: 93px;
+  --radius-big: 107px;
+  --radius-metric: 143px;
+
+  /* Motion */
+  --fast: 0.3s ease-out;
+  --flip: 0.5s ease-out;
+  --slow: 1.25s cubic-bezier(0.25, 0.8, 0, 1);
+  --leaf-time: 10s;
+  --seed-time: 10s;
+}
+
+
+/* ---------- 2. Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
+}
+
+body {
+  margin: 0;
+  background: var(--navy);
+  color: var(--cream);
+  font-family: var(--font-text);
+  font-size: 1rem;
+}
+
+h1, h2, h3, p, figure, blockquote {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg {
+  display: block;
+}
+
+:focus-visible {
+  outline: 3px solid var(--cream);
+  outline-offset: 6px;
+}
+
+.solutions :focus-visible,
+.idea-form :focus-visible {
+  outline-color: var(--forest);
+}
+
+/* Hidden on screen, but screen readers can still read it */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The first Tab on the page shows this link */
+.skip-link {
+  position: fixed;
+  z-index: 30;
+  top: 8px;
+  right: 8px;
+  padding: 12px 24px;
+  border-radius: var(--radius-field);
+  background: var(--cream);
+  color: var(--navy);
+  font-size: 1.25rem;
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+
+/* ---------- 3. Shared parts ---------- */
+.page {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.container {
+  width: calc(100% - 2 * var(--gutter));
+  max-width: var(--content-width);
+  margin: 0 auto;
+}
+
+/* Big title on the right, small text on the left */
+.section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 56px;
+}
+
+.section-heading hgroup {
+  display: grid;
+  gap: 48px;
+}
+
+.section-label {
+  font-family: var(--font-display);
+  font-size: var(--size-section);
+  font-weight: 900;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.section-heading h2 {
+  font-family: var(--font-display);
+  font-size: var(--size-title);
+  font-weight: 900;
+  line-height: 0.86;
+  white-space: nowrap;
+}
+
+.section-intro {
+  max-width: 583px;
+  margin-bottom: 4px;
+  font-size: var(--size-text);
+  font-weight: 700;
+  line-height: 1.21;
+}
+
+
+/* ---------- 4. Header ---------- */
+.site-header {
+  position: fixed;
+  z-index: 20;
+  top: 0;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: var(--page-width);
+  height: var(--header-height);
+  padding: 0 clamp(24px, 7.55vw, 145px);
+  border-radius: 0 0 56px 56px;
+  background: var(--glass);
+  color: var(--cream);
+  transform: translateX(-50%);
+  backdrop-filter: blur(12px);
+}
+
+.brand-logo {
+  width: 118px;
+  height: 53px;
+  fill: var(--cream);
+}
+
+.nav {
+  display: flex;
+  gap: clamp(28px, 10.7vw, 205px);
+}
+
+.nav a,
+.header-cta {
+  font-family: var(--font-display);
+  font-size: var(--size-text);
+  font-weight: 700;
+  white-space: nowrap;
+  transition: color var(--fast);
+}
+
+.header-cta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.cta-arrow {
+  width: 24px;
+  height: 21px;
+  fill: currentColor;
+}
+
+
+/* ---------- 5. Hero ---------- */
+.hero {
+  position: relative;
+  height: 1007px;
+  overflow: hidden;
+  background: var(--navy);
+  container-type: inline-size;
+}
+
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  opacity: 0.51;
+}
+
+/* The photo melts into the navy of the next section */
+.hero::after {
+  position: absolute;
+  right: -4%;
+  bottom: -132px;
+  left: -4%;
+  height: 260px;
+  background: var(--navy);
+  content: "";
+  filter: blur(34px);
+}
+
+/* Each leaf drifts from its place to the next one and back */
+.hero-leaves {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+}
+
+.leaf {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 115px;
+  height: 91px;
+  fill: color-mix(in srgb, var(--green) 37%, transparent);
+  transform: translate(calc(var(--x) * 1cqw), var(--y));
+  transform-origin: 0 0;
+  animation: leaf-drift var(--leaf-time) ease-in-out infinite alternate;
+}
+
+@keyframes leaf-drift {
+  to {
+    transform: translate(calc(var(--to-x) * 1cqw), var(--to-y)) scaleY(1.27);
+  }
+}
+
+.leaf:nth-child(1)  { --x: 18.8;  --y: -475px; --to-x: 33.2; --to-y: -344px; }
+.leaf:nth-child(2)  { --x: 37.7;  --y: 10px;   --to-x: 58.8; --to-y: 284px; }
+.leaf:nth-child(3)  { --x: 11.2;  --y: 215px;  --to-x: 4.4;  --to-y: 399px; }
+.leaf:nth-child(4)  { --x: -13.5; --y: -225px; --to-x: 1;    --to-y: -94px; }
+.leaf:nth-child(5)  { --x: 58.2;  --y: 734px;  --to-x: 88.2; --to-y: 736px; }
+.leaf:nth-child(6)  { --x: 99.6;  --y: 390px;  --to-x: 74.1; --to-y: 169px; }
+.leaf:nth-child(7)  { --x: 96.6;  --y: -90px;  --to-x: 94.2; --to-y: 325px; }
+.leaf:nth-child(8)  { --x: 85.5;  --y: -359px; --to-x: 52.8; --to-y: -102px; }
+.leaf:nth-child(9)  { --x: 57.9;  --y: 370px;  --to-x: 38.9; --to-y: 788px; }
+.leaf:nth-child(10) { --x: 52.6;  --y: -361px; --to-x: 32.9; --to-y: -61px; }
+.leaf:nth-child(11) { --x: 20.6;  --y: 702px;  --to-x: 30.9; --to-y: 580px; }
+
+.hero-copy {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  text-align: center;
+}
+
+/* The h1 is the hover area. The span inside it fades in and moves down */
+.hero h1 {
+  position: absolute;
+  z-index: 1;
+  top: 32px;
+  right: 1.875%;
+  left: 1.875%;
+  display: grid;
+  place-items: center;
+  height: 846px;
+  color: var(--green-on-dark);
+  font-family: var(--font-display);
+  font-size: var(--size-hero);
+  font-weight: 900;
+  line-height: 0.8;
+}
+
+.hero-title-text {
+  opacity: 0;
+  transition: opacity var(--slow), transform var(--slow);
+}
+
+.hero-copy p {
+  position: absolute;
+  top: 681px;
+  right: 24px;
+  left: 24px;
+  font-family: var(--font-plain);
+  font-size: var(--size-hero-text);
+  font-weight: 600;
+  line-height: 1.8;
+}
+
+
+/* ---------- 6. About ---------- */
+/* Color fade: navy to terracotta. Each step mixes two palette colors */
+.about {
+  position: relative;
+  z-index: 1;
+  min-height: 1143px;
+  padding: 14px 0 160px;
+  background:
+    linear-gradient(
+      var(--navy),
+      color-mix(in srgb, var(--terracotta) 7%, var(--navy)),
+      color-mix(in srgb, var(--terracotta) 17%, var(--navy)),
+      color-mix(in srgb, var(--terracotta) 32%, var(--navy)),
+      color-mix(in srgb, var(--terracotta) 52%, var(--navy)),
+      color-mix(in srgb, var(--terracotta) 71%, var(--navy))
+    ) bottom / 100% 200px no-repeat;
+}
+
+.about hgroup {
+  gap: 16px;
+}
+
+.about h2 {
+  line-height: 1.21;
+}
+
+.about h2 s {
+  position: relative;
+  margin-inline-start: 0.14em;
+  color: color-mix(in srgb, var(--white) 44%, transparent);
+  text-decoration: none;
+}
+
+.about h2 s::after {
+  position: absolute;
+  top: 53%;
+  right: 0;
+  left: 0;
+  height: 0.052em;
+  background: var(--cream);
+  content: "";
+}
+
+.about h2 em {
+  color: var(--terracotta-on-dark);
+  font-style: normal;
+}
+
+.about .section-intro {
+  max-width: 457px;
+  margin-bottom: 16px;
+  line-height: 1.4;
+}
+
+.benefit-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 39px;
+  margin-top: 100px;
+}
+
+/* Two layers in one grid cell: the text behind, the front card above it */
+.benefit-card {
+  display: grid;
+  min-height: 539px;
+  border-radius: var(--radius-big);
+  background: color-mix(in srgb, var(--terracotta) 77%, transparent);
+}
+
+.benefit-note,
+.benefit-front {
+  grid-area: 1 / 1;
+}
+
+.benefit-note {
+  padding: 60px 22px 0;
+  color: var(--white);
+  font-family: var(--font-plain);
+  font-size: var(--size-note);
+  font-weight: 500;
+  line-height: 1.46;
+  text-align: center;
+  opacity: 0;
+  transition: opacity var(--flip);
+}
+
+.benefit-front {
+  margin-top: 10px;
+  border-radius: inherit;
+  background: var(--terracotta);
+  transition: transform var(--slow);
+}
+
+.benefit-content {
+  display: grid;
+  gap: 47px;
+  justify-items: center;
+  padding: 124px 16px 0;
+  transition: transform var(--slow);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 152px;
+  height: 152px;
+  border-radius: 50%;
+  background: var(--cream);
+}
+
+.icon svg {
+  width: 107px;
+  height: 107px;
+  fill: var(--terracotta);
+}
+
+.icon .icon-leaf {
+  width: 89px;
+  height: 89px;
+}
+
+.benefit-card h3 {
+  font-family: var(--font-display);
+  font-size: var(--size-card);
+  font-weight: 900;
+  line-height: 1.5;
+  text-align: center;
+}
+
+
+/* ---------- 7. City 2040 ---------- */
+/* Color fade: terracotta to green. Each step mixes two palette colors */
+.city {
+  min-height: 1136px;
+  padding: 55px 0 58px;
+  background:
+    linear-gradient(
+      color-mix(in srgb, var(--terracotta) 71%, var(--navy)),
+      color-mix(in srgb, var(--terracotta) 85%, var(--navy)),
+      color-mix(in srgb, var(--terracotta) 95%, var(--navy)),
+      var(--terracotta)
+    ) top / 100% 120px no-repeat,
+    linear-gradient(
+      var(--terracotta),
+      color-mix(in srgb, var(--green) 8%, var(--terracotta)),
+      color-mix(in srgb, var(--green) 24%, var(--terracotta)),
+      color-mix(in srgb, var(--green) 48%, var(--terracotta)),
+      color-mix(in srgb, var(--green) 72%, var(--terracotta)),
+      color-mix(in srgb, var(--green) 90%, var(--terracotta)),
+      var(--green),
+      var(--green)
+    ) bottom / 100% 360px no-repeat,
+    var(--terracotta);
+}
+
+.city-tag {
+  display: grid;
+  place-items: center;
+  width: 235px;
+  height: 79px;
+  border-radius: var(--radius-tag);
+  background: var(--glass);
+  box-shadow: inset 0 0 0 1px var(--glass-line);
+  font-family: var(--font-display);
+  font-size: var(--size-text);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.city-scene {
+  position: relative;
+  max-width: 1405px;
+  margin: 31px auto 0;
+}
+
+.city-drawing {
+  width: 100%;
+  height: auto;
+}
+
+/* Drawing colors */
+.fill-navy   { fill: var(--navy); }
+.fill-cream  { fill: var(--cream); }
+.fill-green  { fill: var(--green); }
+.fill-forest { fill: var(--forest); }
+.fill-window { fill: var(--city-window); }
+.fill-ground { fill: var(--city-ground); }
+.fill-white  { fill: var(--white); }
+.fill-light  { fill: url("#window-light"); }
+.fill-none   { fill: transparent; }
+.stroke-white { stroke: var(--white); }
+.light-top    { stop-color: var(--terracotta); }
+.light-bottom { stop-color: var(--city-light); }
+
+.city-window .lit,
+.roof-plants {
+  opacity: 0;
+  transition: opacity var(--fast);
+}
+
+/* The tall windows glow slowly */
+.city-column {
+  animation: column-glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes column-glow {
+  from { opacity: 1; }
+  to { opacity: 0.25; }
+}
+
+.roof-garden {
+  cursor: pointer;
+}
+
+.roof-garden.is-planted .roof-plants {
+  opacity: 1;
+}
+
+.city-caption {
+  position: absolute;
+  top: 15.2%;
+  left: 49.9%;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.67vw, 2rem);
+  font-weight: 700;
+  line-height: 1.01;
+  text-align: right;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 54px);
+  transition: opacity var(--slow), transform var(--slow);
+  pointer-events: none;
+}
+
+
+/* ---------- 8. Impact ---------- */
+.impact {
+  min-height: 1184px;
+  padding: 149px 0 90px;
+  background: var(--green);
+}
+
+.impact h2 strong {
+  color: var(--forest);
+  font-weight: inherit;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 1690px;
+  margin: 120px auto 0;
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 56px;
+  min-height: 546px;
+  padding: 0 24px 72px;
+  background: var(--glass-strong);
+  box-shadow: inset 0 0 0 1px var(--glass);
+  text-align: center;
+}
+
+.metric:first-child {
+  border-start-start-radius: var(--radius-metric);
+  border-end-start-radius: var(--radius-metric);
+}
+
+.metric:last-child {
+  border-start-end-radius: var(--radius-metric);
+  border-end-end-radius: var(--radius-metric);
+}
+
+/* Hidden until hover. script.js counts the number up from 0 */
+.metric-value {
+  font-family: var(--font-display);
+  font-size: var(--size-number);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity var(--fast);
+}
+
+.metric-label {
+  font-family: var(--font-display);
+  font-size: var(--size-text);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+
+/* ---------- 9. Solutions ---------- */
+/* Color fade: green to cream. Each step mixes two palette colors */
+.solutions {
+  min-height: 1431px;
+  padding: 356px 0 72px;
+  color: var(--forest);
+  background:
+    linear-gradient(
+      var(--green) 18%,
+      color-mix(in srgb, var(--cream) 9%, var(--green)),
+      color-mix(in srgb, var(--cream) 26%, var(--green)),
+      color-mix(in srgb, var(--cream) 52%, var(--green)),
+      color-mix(in srgb, var(--cream) 77%, var(--green)),
+      color-mix(in srgb, var(--cream) 93%, var(--green)),
+      var(--cream)
+    ) top / 100% 340px no-repeat,
+    var(--cream);
+}
+
+.solutions h2,
+.solutions .section-intro {
+  color: var(--green);
+}
+
+.solutions h2,
+.contact h2 {
+  font-size: var(--size-title-big);
+}
+
+.solution-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 487px));
+  justify-content: space-between;
+  gap: 40px;
+  margin-top: 120px;
+}
+
+/* Flip card: both sides sit in the same grid cell, the back is turned around */
+.solution-card {
+  border-radius: var(--radius-card);
+  color: var(--cream);
+  perspective: 1600px;
+}
+
+.flip {
+  display: grid;
+  min-height: 580px;
+  transform-style: preserve-3d;
+  transition: transform var(--flip);
+}
+
+.flip-front,
+.flip-back {
+  grid-area: 1 / 1;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  backface-visibility: hidden;
+}
+
+.flip-front {
+  display: grid;
+  place-items: center;
+  background: var(--green);
+}
+
+.flip-back {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 25px;
+  background: var(--forest);
+  transform: rotateY(180deg);
+}
+
+.flip-back img {
+  width: 100%;
+  height: 290px;
+  object-fit: cover;
+}
+
+.flip-back p {
+  max-width: 450px;
+  padding: 0 18px;
+  font-size: clamp(1.375rem, 1.67vw, 2rem);
+  font-weight: 500;
+  line-height: 1.08;
+  text-align: center;
+}
+
+.flip-logo {
+  flex-shrink: 0;
+  width: 118px;
+  height: 53px;
+  fill: var(--cream);
+}
+
+.solution-card h3 {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 5vw, 6rem);
+  font-weight: 900;
+  line-height: 0.86;
+  text-align: center;
+}
+
+
+/* ---------- 10. Contact ---------- */
+/* Color fade: cream to navy at the top, navy to dark green at the bottom. Each step mixes two palette colors */
+.contact {
+  min-height: 1859px;
+  padding: 385px 0 76px;
+  background:
+    linear-gradient(
+      var(--cream) 18%,
+      color-mix(in srgb, var(--navy) 9%, var(--cream)),
+      color-mix(in srgb, var(--navy) 26%, var(--cream)),
+      color-mix(in srgb, var(--navy) 53%, var(--cream)),
+      color-mix(in srgb, var(--navy) 77%, var(--cream)),
+      color-mix(in srgb, var(--navy) 93%, var(--cream)),
+      var(--navy)
+    ) top / 100% 340px no-repeat,
+    linear-gradient(
+      var(--navy),
+      color-mix(in srgb, var(--forest) 18%, var(--navy)),
+      color-mix(in srgb, var(--forest) 40%, var(--navy)),
+      color-mix(in srgb, var(--forest) 67%, var(--navy))
+    ) bottom / 100% 140px no-repeat,
+    var(--navy);
+}
+
+.contact h2 em {
+  color: var(--green-on-dark);
+  font-style: normal;
+}
+
+.contact .section-intro {
+  max-width: 714px;
+  margin-bottom: 8px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.contact-panel {
+  display: flex;
+  flex-direction: row-reverse;
+  max-width: 1722px;
+  min-height: 912px;
+  margin: 120px auto 0;
+  overflow: hidden;
+  border-radius: var(--radius-panel);
+  background: var(--cream);
+}
+
+.idea-form {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  flex: 1 1 60%;
+  flex-direction: column;
+  gap: 50px;
+  min-width: 0;
+  padding: 84px 55px 105px 64px;
+  color: var(--forest);
+}
+
+.idea-form h3 {
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--forest);
+  font-family: var(--font-display);
+  font-size: var(--size-text);
+  font-weight: 700;
+  line-height: 1.46;
+}
+
+.form-row {
+  display: flex;
+  gap: 45px;
+}
+
+.form-row label {
+  flex: 1;
+  min-width: 0;
+}
+
+.idea-form label {
+  display: grid;
+  gap: 7px;
+  color: var(--black);
+  font-size: var(--size-label);
+  line-height: 1.5;
+  text-indent: 16px;
+}
+
+.idea-form input,
+.idea-form textarea {
+  width: 100%;
+  padding: 0 16px;
+  border: 1px solid var(--forest);
+  border-radius: var(--radius-field);
+  background: var(--field);
+  color: var(--forest);
+  font-family: var(--font-text);
+  font-size: clamp(1.25rem, 1.67vw, 2rem);
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: right;
+  text-indent: 0;
+}
+
+.idea-form input {
+  height: 86px;
+}
+
+.idea-form textarea {
+  height: 276px;
+  padding-top: 18px;
+  resize: vertical;
+}
+
+.idea-form ::placeholder {
+  color: var(--placeholder);
+  opacity: 1;
+}
+
+.plant-button {
+  display: flex;
+  align-items: center;
+  align-self: flex-start;
+  justify-content: space-between;
+  width: 432px;
+  max-width: 100%;
+  height: 86px;
+  margin-top: -15px;
+  padding: 0 34px;
+  border: 0;
+  border-radius: var(--radius-field);
+  background: var(--terracotta);
+  color: var(--black);
+  font-family: var(--font-text);
+  font-size: var(--size-text);
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform var(--fast);
+}
+
+.plant-button > * {
+  transition: opacity var(--fast);
+}
+
+.plant-button.is-planting {
+  color: var(--forest);
+}
+
+.plant-icon {
+  width: 38px;
+  height: 37px;
+  fill: currentColor;
+}
+
+/* The hill, the hole and the green seeds behind the form */
+.hill {
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 176px;
+  fill: var(--forest);
+}
+
+.planting {
+  position: absolute;
+  z-index: -1;
+  bottom: 51px;
+  left: 16.7%;
+  width: 193px;
+  height: 206px;
+}
+
+.hole {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 193px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--forest);
+  box-shadow: inset 1px 9px 0 3px color-mix(in srgb, var(--black) 25%, transparent);
+}
+
+.planting i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--green);
+  opacity: 0;
+  transform: translate(var(--x), var(--y));
+}
+
+/* Where each seed starts and where it lands */
+.planting i:nth-of-type(1) { --x: 125px; --y: 28px;  --to-x: 14px;  --to-y: 173px; }
+.planting i:nth-of-type(2) { --x: 83px;  --y: 0px;   --to-x: 35px;  --to-y: 173px; }
+.planting i:nth-of-type(3) { --x: 48px;  --y: 42px;  --to-x: 57px;  --to-y: 166px; }
+.planting i:nth-of-type(4) { --x: 159px; --y: 124px; --to-x: 66px;  --to-y: 173px; }
+.planting i:nth-of-type(5) { --x: 111px; --y: 75px;  --to-x: 150px; --to-y: 166px; }
+.planting i:nth-of-type(6) { --x: 48px;  --y: 124px; --to-x: 94px;  --to-y: 173px; }
+.planting i:nth-of-type(7) { --x: 89px;  --y: 138px; --to-x: 122px; --to-y: 173px; }
+.planting i:nth-of-type(8) { --x: 0px;   --y: 89px;  --to-x: 79px;  --to-y: 166px; }
+
+.planting.is-planting i {
+  animation: seed-fall var(--seed-time) linear;
+}
+
+@keyframes seed-fall {
+  0% { opacity: 0; transform: translate(var(--x), var(--y)); }
+  3% { opacity: 1; }
+  97% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--to-x), var(--to-y)); }
+}
+
+.quote {
+  position: relative;
+  display: grid;
+  flex: 0 0 40.3%;
+  place-items: center;
+  background: var(--forest);
+  font-family: var(--font-display);
+  font-size: clamp(2.625rem, 3.33vw, 4rem);
+  font-weight: 700;
+  line-height: 1.04;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.quote::before {
+  position: absolute;
+  inset: 0;
+  background: url("assets/leaf-pattern.svg") center / 95% auto no-repeat;
+  content: "";
+  opacity: 0.08;
+}
+
+
+/* ---------- 11. Footer ---------- */
+/* Color fade: navy to dark green. Each step mixes two palette colors */
+.footer {
+  min-height: 1349px;
+  padding: 114px 0 80px;
+  background:
+    linear-gradient(
+      color-mix(in srgb, var(--forest) 67%, var(--navy)),
+      color-mix(in srgb, var(--forest) 88%, var(--navy)),
+      var(--forest)
+    ) top / 100% 80px no-repeat,
+    var(--forest);
+}
+
+.footer-title {
+  font-family: var(--font-display);
+  font-size: var(--size-title-big);
+  font-weight: 700;
+  line-height: 1.08;
+}
+
+.footer-columns {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 40px;
+  margin-top: 136px;
+  padding-top: 63px;
+  border-top: 1px solid var(--cream);
+  font-size: var(--size-text);
+}
+
+.footer-text {
+  max-width: 414px;
+  line-height: 1.08;
+}
+
+.footer nav {
+  display: grid;
+  justify-items: start;
+}
+
+.footer nav h2 {
+  margin-bottom: 19px;
+  font-size: inherit;
+  font-weight: 400;
+  line-height: 1.08;
+}
+
+.footer nav a {
+  color: var(--green-on-dark);
+  line-height: 1.8;
+  transition: color var(--fast);
+}
+
+.footer-logo {
+  width: 100%;
+  max-width: 932px;
+  height: auto;
+  margin: 136px auto 0;
+  fill: var(--cream);
+}
+
+
+/* ---------- 12. Hover, focus and touch states ---------- */
+
+/* Mouse */
+@media (hover: hover) {
+  .nav a:hover,
+  .header-cta:hover {
+    color: var(--green-on-dark);
+  }
+
+  .footer nav a:hover {
+    color: var(--cream);
+  }
+
+  .hero h1:hover .hero-title-text {
+    opacity: 1;
+    transform: translateY(0.2em);
+  }
+
+  .benefit-card:hover .benefit-front {
+    transform: translateY(152px);
+  }
+
+  .benefit-card:hover .benefit-content {
+    transform: translateY(-89px);
+  }
+
+  .benefit-card:hover .benefit-note,
+  .city-window:hover .lit,
+  .metric:hover .metric-value {
+    opacity: 1;
+  }
+
+  .city-scene:hover .city-caption {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  .solution-card:hover .flip {
+    transform: rotateY(180deg);
+  }
+
+  .plant-button:hover:not(.is-planting) > * {
+    opacity: 0.3;
+  }
+}
+
+/* Keyboard (focus-visible) and touch (script.js adds is-open) */
+.benefit-card:focus-visible .benefit-front,
+.benefit-card.is-open .benefit-front {
+  transform: translateY(152px);
+}
+
+.benefit-card:focus-visible .benefit-content,
+.benefit-card.is-open .benefit-content {
+  transform: translateY(-89px);
+}
+
+.benefit-card:focus-visible .benefit-note,
+.benefit-card.is-open .benefit-note,
+.metric:focus-visible .metric-value,
+.metric.is-open .metric-value {
+  opacity: 1;
+}
+
+.solution-card:focus-visible .flip,
+.solution-card.is-open .flip {
+  transform: rotateY(180deg);
+}
+
+.city-scene:focus-within .city-caption {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Pressed */
+.plant-button:active {
+  transform: scale(0.98);
+}
+
+.nav a:active,
+.header-cta:active,
+.footer nav a:active {
+  opacity: 0.7;
+}
+
+/* No mouse: show the texts that normally wait for hover */
+@media (hover: none) {
+  .hero-title-text,
+  .city-caption {
+    opacity: 1;
+  }
+
+  .city-caption {
+    transform: translate(-50%, 0);
+  }
+}
+
+
+/* ---------- 13. Accessibility settings ---------- */
+
+/* The visitor asked the computer for less motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* The visitor asked the computer for more contrast: darker backgrounds, same design */
+@media (prefers-contrast: more) {
+  :root {
+    --green: #1d6544;
+    --green-on-dark: #8fdcb6;
+    --terracotta: #9c4029;
+    --terracotta-on-dark: #ffb39e;
+    --city-ground: #1d6544;
+    --placeholder: #45453f;
+  }
+
+  .plant-button,
+  .impact h2 strong {
+    color: var(--white);
+  }
+}
+
+
+/* ---------- 14. Responsive ---------- */
+
+/* Tablets and small laptops */
+@media (max-width: 1200px) {
+  :root {
+    --size-note: 1.1875rem;
+    --size-text: 1.5rem;
+    --size-section: 3rem;
+  }
+
+  .nav {
+    gap: 36px;
+  }
+
+  .section-heading {
+    gap: 32px;
+  }
+
+  .benefit-cards {
+    gap: 20px;
+  }
+
+  .benefit-card {
+    min-height: 420px;
+    border-radius: 72px;
+  }
+
+  .benefit-note {
+    padding-top: 36px;
+  }
+
+  .benefit-content {
+    gap: 30px;
+    padding-top: 70px;
+  }
+
+  .metric {
+    min-height: 430px;
+    padding-bottom: 56px;
+  }
+
+  .solution-cards {
+    gap: 32px;
+  }
+
+  .flip {
+    min-height: 500px;
+  }
+
+  .flip-back img {
+    height: 230px;
+  }
+
+  .contact-panel {
+    min-height: 760px;
+  }
+
+  .idea-form {
+    gap: 30px;
+    padding: 50px 40px 95px;
+  }
+
+  .idea-form input,
+  .plant-button {
+    height: 72px;
+  }
+
+  .idea-form textarea {
+    height: 200px;
+  }
+
+  .plant-button {
+    width: 320px;
+    margin-top: 0;
+  }
+}
+
+/* Phones: one column */
+@media (max-width: 768px) {
+  :root {
+    --header-height: 64px;
+    --gutter: 22px;
+    --radius-panel: 44px;
+    --radius-big: 56px;
+    --size-note: 1.0625rem;
+    --size-text: 1.375rem;
+    --size-section: 1.75rem;
+    --size-title: clamp(1.5rem, 8.8vw, 4.625rem);
+    --size-title-big: clamp(1.75rem, 11.8vw, 7rem);
+    --size-hero: clamp(4.5rem, 22vw, 9.375rem);
+    --size-hero-text: 1.375rem;
+    --size-number: clamp(4rem, 22vw, 5.5rem);
+  }
+
+  .site-header {
+    padding: 0 22px;
+    border-radius: 0 0 28px 28px;
+  }
+
+  .brand-logo {
+    width: 94px;
+    height: 42px;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .header-cta {
+    gap: 10px;
+    font-size: 1.125rem;
+  }
+
+  .cta-arrow {
+    width: 18px;
+    height: 16px;
+  }
+
+  .hero {
+    height: min(780px, 100svh);
+    min-height: 620px;
+  }
+
+  .hero h1 {
+    top: var(--header-height);
+    right: 0;
+    bottom: 190px;
+    left: 0;
+    height: auto;
+  }
+
+  .hero-copy p {
+    top: auto;
+    bottom: 100px;
+    line-height: 1.22;
+  }
+
+  .hero-copy p br {
+    display: none;
+  }
+
+  .leaf {
+    width: 70px;
+    height: 55px;
+  }
+
+  .about,
+  .city,
+  .impact,
+  .solutions,
+  .contact,
+  .footer {
+    min-height: auto;
+    padding: 72px 0;
+  }
+
+  /* Shorter color fades, so they stay above the text */
+  .about {
+    background-size: 100% 72px;
+  }
+
+  .city {
+    background-size: 100% 44px, 100% 130px, auto;
+  }
+
+  .solutions {
+    background-size: 100% 64px, auto;
+  }
+
+  .contact {
+    background-size: 100% 64px, 100% 64px, auto;
+  }
+
+  .footer {
+    padding-bottom: 48px;
+    background-size: 100% 36px, auto;
+  }
+
+  .section-heading {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 28px;
+  }
+
+  .section-heading hgroup {
+    gap: 20px;
+  }
+
+  .section-label {
+    white-space: normal;
+  }
+
+  .section-heading .section-intro {
+    max-width: none;
+    margin: 0;
+  }
+
+  .benefit-cards,
+  .metrics,
+  .solution-cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    margin-top: 44px;
+  }
+
+  .benefit-card {
+    min-height: 330px;
+    border-radius: var(--radius-big);
+  }
+
+  .benefit-note {
+    padding-top: 26px;
+  }
+
+  .benefit-content {
+    gap: 20px;
+    padding-top: 48px;
+  }
+
+  .icon {
+    width: 120px;
+    height: 120px;
+  }
+
+  .icon svg {
+    width: 84px;
+    height: 84px;
+  }
+
+  .icon .icon-leaf {
+    width: 70px;
+    height: 70px;
+  }
+
+  /* An open card moves down less and pushes the next one */
+  .benefit-card:focus-visible,
+  .benefit-card.is-open {
+    margin-bottom: 110px;
+  }
+
+  .benefit-card:focus-visible .benefit-front,
+  .benefit-card.is-open .benefit-front {
+    transform: translateY(110px);
+  }
+
+  .benefit-card:focus-visible .benefit-content,
+  .benefit-card.is-open .benefit-content {
+    transform: translateY(-34px);
+  }
+
+  .city-tag {
+    width: 170px;
+    height: 58px;
+  }
+
+  .city-scene {
+    margin-top: 22px;
+  }
+
+  .city-caption {
+    top: 4.5%;
+    left: 45%;
+    font-size: clamp(0.5625rem, 3.05vw, 1.25rem);
+  }
+
+  .metrics {
+    gap: 8px;
+  }
+
+  .metric,
+  .metric:first-child,
+  .metric:last-child {
+    gap: 12px;
+    min-height: 220px;
+    padding: 30px;
+    border-radius: 36px;
+  }
+
+  .flip {
+    min-height: 440px;
+  }
+
+  .flip-back img {
+    height: 220px;
+  }
+
+  .solution-card h3 {
+    font-size: 4.5rem;
+  }
+
+  .contact h2 {
+    font-size: clamp(3rem, 18vw, 8rem);
+  }
+
+  .contact-panel {
+    flex-direction: column;
+    min-height: auto;
+    margin-top: 44px;
+  }
+
+  .idea-form {
+    flex: none;
+    padding: 36px 24px 150px;
+    overflow: hidden;
+  }
+
+  .form-row {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .idea-form input,
+  .plant-button {
+    height: 62px;
+  }
+
+  .idea-form textarea {
+    height: 160px;
+  }
+
+  .plant-button {
+    width: 240px;
+    padding: 0 24px;
+  }
+
+  .hill {
+    bottom: -50px;
+  }
+
+  .planting {
+    bottom: 8px;
+    left: 9%;
+    transform: scale(0.62);
+    transform-origin: 0 100%;
+  }
+
+  .quote {
+    flex: none;
+    min-height: 360px;
+    font-size: clamp(1.625rem, 8.6vw, 3rem);
+  }
+
+  .footer-title {
+    font-size: clamp(3.5rem, 15.5vw, 7rem);
+  }
+
+  .footer-columns {
+    flex-wrap: wrap;
+    gap: 32px 40px;
+    margin-top: 60px;
+    padding-top: 36px;
+    font-size: 1.25rem;
+  }
+
+  .footer-text {
+    flex-basis: 100%;
+  }
+
+  .footer-logo {
+    margin-top: 64px;
+  }
+}
